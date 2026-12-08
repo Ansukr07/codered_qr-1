@@ -1,6 +1,6 @@
 const express=require('express');const cors=require('cors');const cookieParser=require('cookie-parser');const compression=require('compression');const helmet=require('helmet');const config=require('./config');
 function createApp(){
-  const app=express();app.disable('x-powered-by');app.use(helmet({contentSecurityPolicy:false,crossOriginResourcePolicy:false,strictTransportSecurity:config.nodeEnv==='production'?undefined:false}));app.use(compression());
+  const app=express();app.disable('x-powered-by');app.set('trust proxy',1);app.use(helmet({contentSecurityPolicy:false,crossOriginResourcePolicy:false,strictTransportSecurity:config.nodeEnv==='production'?undefined:false}));app.use(compression());
   app.use(cors((req,cb)=>{
     const origin=req.get('origin');
     let firstParty=false;
