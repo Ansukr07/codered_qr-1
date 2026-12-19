@@ -6,7 +6,7 @@
 - `api/index.js`: the same project's serverless `/api/*` function, running the Express application from `backend/src/`. An explicit `/api/(.*)` Vercel route sends requests here before the SPA fallback.
 - `backend/`: Express route implementation. It owns authorization, validation, privileged Supabase access, and HTTP-only application sessions; it is not deployed as a separate project.
 - Supabase: the only database and participant OTP provider. MongoDB/Mongoose are not part of the target.
-- `frontend/`: current Next.js production application, retained temporarily as a rollback/reference implementation.
+- `frontend/`: ignored local artifacts from an earlier implementation; no application source is deployed from this directory.
 
 The browser never receives the Supabase service-role key. All privileged database operations go through Express.
 
@@ -46,7 +46,7 @@ After deployment, verify the site from the repository root:
 npm run verify:deployment -- https://your-portal-domain
 ```
 
-This fails if the URL still serves the legacy Next.js application, the same-project serverless health endpoint is unavailable, the SPA deep link fails, or the Express security headers are absent. The current `codered-participant-portal.vercel.app` production domain still serves the legacy Next.js app; switch its project to the repository-root build only after a pilot deployment passes.
+This fails if the URL serves a different application, the same-project serverless health endpoint is unavailable, the SPA deep link fails, or the Express security headers are absent. Verify the production deployment separately before directing traffic to it.
 
 The browser calls `/api` on its own domain and stores a first-party portal cookie, avoiding Safari cross-site cookie restrictions. Local Vite development still forwards `/api` to the Express process on port 5000; this local forwarding is not part of the Vercel deployment. Add preview and production origins to `CLIENT_ORIGINS` if direct cross-origin requests are needed.
 
@@ -57,9 +57,9 @@ The browser calls `/api` on its own domain and stores a first-party portal cooki
 3. Participant networking/profile card, scan analytics, and QR backup — complete.
 4. Quests, proof upload to Supabase Storage, and volunteer verification — complete.
 5. Resource tracking, help desk, announcements, GitHub, seating, and admin tools — complete for the new stack.
-6. Production pilot and traffic cutover — pending. Keep `frontend/` as rollback until the pilot passes.
+6. Production pilot and traffic cutover — verify against the deployed domain.
 
-Each phase must migrate its server routes and React screens together. Do not point the new React UI at the old Next.js `/api` implementation.
+The React UI and Express API are deployed together from the repository root.
 
 ## Verification gates
 

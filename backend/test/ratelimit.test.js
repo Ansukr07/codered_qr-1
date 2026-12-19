@@ -5,6 +5,8 @@ process.env.SUPABASE_SERVICE_ROLE_KEY ||= 'test-service-role-key';
 process.env.JWT_SECRET ||= 'test-jwt-secret-that-is-long-enough-for-tests';
 const db=require('../src/db');
 const limit=require('../src/rateLimit');
+const otpEmail=require('../src/otpEmail');
+otpEmail.hasSmtp=()=>false;
 const {createApp}=require('../src/app');
 
 function stubDb({participant=null}={}){
